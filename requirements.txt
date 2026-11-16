@@ -1,0 +1,11 @@
+# Python 3.11+ (tested on 3.13; works on 3.14)
+# Versions we used for the report: scikit-learn 1.9.1, xgboost 3.4.1, lightgbm 4.7.0
+# Minimum versions are given so pip can pick wheels for your Python.
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.5
+xgboost>=2.1
+lightgbm>=4.5
+joblib>=1.4
+streamlit>=1.40
+pytest>=8

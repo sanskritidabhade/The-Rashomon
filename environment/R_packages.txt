@@ -1,0 +1,13 @@
+# R environment used to re-run the authors' Study 1 code (tested on R 4.3.3, Ubuntu 24.04)
+# NOTE: the authors do not state any package versions. These are the versions we used.
+dplyr        (Ubuntu r-cran package)
+tidyr, purrr, ggplot2, Matrix, haven, foreign
+caret        6.0-94
+mice         3.16.0
+randomForest 4.7-1.1
+pROC         1.18.5
+e1071        1.7-14
+ROSE         0.0-4
+xgboost      1.7.11.1   <- pinned: last 1.x release; current 3.x renames 'watchlist' (deprecation warning)
+lightgbm     4.7.0
+lime, shapviz (only needed for 05_explainability.R)

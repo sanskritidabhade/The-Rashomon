@@ -1,0 +1,8 @@
+model,val_auroc,test_auroc,test_accuracy_at_0.5,test_ece_calibrated,test_brier_calibrated,brier_baseline,passes_calibration,eligible
+Logistic Regression,0.7984,0.8059,0.7035,0.012,0.0916,0.1077,True,True
+Random Forest,0.7948,0.8131,0.8776,0.0096,0.0905,0.1077,True,True
+Random Forest (shallow),0.7927,0.8087,0.7351,0.013,0.0915,0.1077,True,True
+XGBoost (paper settings),0.7647,0.7869,0.8711,0.0153,0.0941,0.1077,True,False
+XGBoost (depth 3),0.788,0.8104,0.7497,0.0138,0.0911,0.1077,True,True
+LightGBM,0.7755,0.8081,0.8182,0.0136,0.0914,0.1077,True,False
+SVM (RBF),0.7758,0.7887,0.8782,0.0057,0.0933,0.1077,True,False

@@ -1,0 +1,97 @@
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+Loading required package: ggplot2
+Loading required package: lattice
+
+Attaching package: 'caret'
+
+The following object is masked from 'package:purrr':
+
+    lift
+
+Loaded ROSE 0.0-4
+
+
+Attaching package: 'xgboost'
+
+The following object is masked from 'package:dplyr':
+
+    slice
+
+randomForest 4.7-1.1
+Type rfNews() to see new features/changes/bug fixes.
+
+Attaching package: 'randomForest'
+
+The following object is masked from 'package:ggplot2':
+
+    margin
+
+The following object is masked from 'package:dplyr':
+
+    combine
+
+Type 'citation("pROC")' for a citation.
+
+Attaching package: 'pROC'
+
+The following objects are masked from 'package:stats':
+
+    cov, smooth, var
+
+
+Attaching package: 'lime'
+
+The following object is masked from 'package:dplyr':
+
+    explain
+
+
+Attaching package: 'Matrix'
+
+The following objects are masked from 'package:tidyr':
+
+    expand, pack, unpack
+
+
+Attaching package: 'mice'
+
+The following object is masked from 'package:stats':
+
+    filter
+
+The following objects are masked from 'package:base':
+
+    cbind, rbind
+
+Setting levels: control = 0, case = 1
+Setting direction: controls < cases
+Setting levels: control = 0, case = 1
+Setting direction: controls < cases
+Setting levels: control = 0, case = 1
+Setting direction: controls < cases
+Setting levels: control = 0, case = 1
+Setting direction: controls < cases
+Setting levels: control = 0, case = 1
+Setting direction: controls < cases
+                Model Accuracy Sensitivity Specificity Precision Recall
+1             XGBoost   0.8333      0.8862      0.4538    0.9208 0.8862
+2       Random Forest   0.8184      0.8527      0.5726    0.9346 0.8527
+3 Logistic Regression   0.6992      0.6896      0.7678    0.9551 0.6896
+4            LightGBM   0.8200      0.8590      0.5409    0.9306 0.8590
+5                 SVM   0.7745      0.7923      0.6464    0.9414 0.7923
+  F1_Score    AUC
+1   0.9032 0.8082
+2   0.8918 0.8139
+3   0.8009 0.8052
+4   0.8934 0.8075
+5   0.8605 0.7958

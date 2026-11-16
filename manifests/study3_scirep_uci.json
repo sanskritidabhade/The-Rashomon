@@ -1,0 +1,15 @@
+{
+  "study_id": "study3_scirep_uci",
+  "short_name": "Study 3 - UCI-derived CVD diagnosis (Scientific Reports 2026)",
+  "citation": "Hasan KS, Dhrubo IS. Advancing cardiovascular disease diagnosis with an interpretable and responsible AI framework. Scientific Reports 16:15452, 2026. doi:10.1038/s41598-026-35451-3",
+  "lead": "Ricardo Andrade",
+  "status": "In progress - artifact check done",
+  "demo_available": false,
+  "outcome": "Clinical heart-disease diagnosis (present / absent) on UCI-derived data.",
+  "dataset": "UCI Heart Disease (authors' combined copies on Google Drive)",
+  "code_source": "https://github.com/SakibHasanSimanto/CVD-AI-Research (README only) -> Google Colab notebook",
+  "language": "Python (Google Colab)",
+  "evaluation_protocol": "Paper's neural-model comparison stream (Table 5)",
+  "reported_main_scores": {"TabPFN accuracy (Table 5)": 0.90},
+  "tolerance": 0.02
+}

@@ -1,0 +1,3 @@
+run,status,all_10_within_0.02,max_abs_diff
+"Run A: authors' code, xgboost 1.7.11.1",Fully reproduced,True,0.0197
+"Run B: authors' code, xgboost 3.2.1.1",Fully reproduced,True,0.0197

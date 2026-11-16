@@ -1,0 +1,20 @@
+{
+  "study_id": "study1_plos_nhanes",
+  "short_name": "Study 1 - NHANES 2017-2023 (PLOS ONE 2025)",
+  "citation": "Ahiduzzaman M, Hasan MN. Interpretable machine learning for cardiovascular risk prediction: Insights from NHANES dietary and health data. PLOS ONE 20(11): e0335915, 2025. doi:10.1371/journal.pone.0335915",
+  "lead": "Sweety Das",
+  "status": "Reproduction run complete",
+  "demo_available": true,
+  "outcome": "Self-reported prevalent CVD: 'yes' to any of congestive heart failure, coronary heart disease, heart attack, stroke or angina (NHANES MCQ160B-F).",
+  "dataset": "NHANES 2017-March 2020 (pre-pandemic) + August 2021-August 2023; 12,382 adults, 40 predictors",
+  "code_source": "https://github.com/ahiduzzaman28/nhanes-cvd-ml",
+  "code_commit_tested": "21e4428cc1f234cc9294867e3f62193bd3d42db6",
+  "language": "R",
+  "evaluation_protocol": "75/25 stratified split (caret, seed 232); RFE with RF, 5-fold CV x5 on train; ROSE oversampling on train only; test set untouched; 0.5 cutoff",
+  "reported_main_scores": {"XGBoost Accuracy": 0.8216, "Random Forest AUROC": 0.8139},
+  "reported_all": {
+    "Accuracy": {"XGBoost": 0.8216, "Random Forest": 0.7994, "Logistic Regression": 0.7008, "LightGBM": 0.8120, "SVM": 0.7548},
+    "AUROC": {"XGBoost": 0.8082, "Random Forest": 0.8139, "Logistic Regression": 0.8065, "LightGBM": 0.8066, "SVM": 0.7977}
+  },
+  "tolerance": 0.02
+}

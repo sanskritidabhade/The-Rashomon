@@ -1,0 +1,21 @@
+run,model,metric,paper,reproduced,abs_diff,within_0.02,main_score
+"Run A: authors' code, xgboost 1.7.11.1",XGBoost,Accuracy,0.8216,0.8333,0.0117,True,True
+"Run A: authors' code, xgboost 1.7.11.1",XGBoost,AUC,0.8082,0.8082,0.0,True,False
+"Run A: authors' code, xgboost 1.7.11.1",Random Forest,Accuracy,0.7994,0.8184,0.019,True,False
+"Run A: authors' code, xgboost 1.7.11.1",Random Forest,AUC,0.8139,0.8139,0.0,True,True
+"Run A: authors' code, xgboost 1.7.11.1",Logistic Regression,Accuracy,0.7008,0.6992,0.0016,True,False
+"Run A: authors' code, xgboost 1.7.11.1",Logistic Regression,AUC,0.8065,0.8052,0.0013,True,False
+"Run A: authors' code, xgboost 1.7.11.1",LightGBM,Accuracy,0.812,0.82,0.008,True,False
+"Run A: authors' code, xgboost 1.7.11.1",LightGBM,AUC,0.8066,0.8075,0.0009,True,False
+"Run A: authors' code, xgboost 1.7.11.1",SVM,Accuracy,0.7548,0.7745,0.0197,True,False
+"Run A: authors' code, xgboost 1.7.11.1",SVM,AUC,0.7977,0.7958,0.0019,True,False
+"Run B: authors' code, xgboost 3.2.1.1",XGBoost,Accuracy,0.8216,0.8187,0.0029,True,True
+"Run B: authors' code, xgboost 3.2.1.1",XGBoost,AUC,0.8082,0.8078,0.0004,True,False
+"Run B: authors' code, xgboost 3.2.1.1",Random Forest,Accuracy,0.7994,0.8184,0.019,True,False
+"Run B: authors' code, xgboost 3.2.1.1",Random Forest,AUC,0.8139,0.8139,0.0,True,True
+"Run B: authors' code, xgboost 3.2.1.1",Logistic Regression,Accuracy,0.7008,0.6992,0.0016,True,False
+"Run B: authors' code, xgboost 3.2.1.1",Logistic Regression,AUC,0.8065,0.8052,0.0013,True,False
+"Run B: authors' code, xgboost 3.2.1.1",LightGBM,Accuracy,0.812,0.82,0.008,True,False
+"Run B: authors' code, xgboost 3.2.1.1",LightGBM,AUC,0.8066,0.8075,0.0009,True,False
+"Run B: authors' code, xgboost 3.2.1.1",SVM,Accuracy,0.7548,0.7745,0.0197,True,False
+"Run B: authors' code, xgboost 3.2.1.1",SVM,AUC,0.7977,0.7958,0.0019,True,False

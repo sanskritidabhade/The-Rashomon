@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+studies/study1_plos_nhanes/author_repo/
+studies/study1_plos_nhanes/work/
+.DS_Store
+# model files only load on the Python/library versions that made them;
+# they are rebuilt automatically on first start (python scripts/run_study1_comparison.py)
+models/study1/*.joblib
+models/study1/versions.json

@@ -13,8 +13,28 @@ Repo: https://github.com/star445192445/Process-NHANES-raw-data (commit ca00a22)
 | Documentation | Variable comments are in Chinese. The README gives the run order only. |
 | Intermediate files | Each step writes Excel files that the next step reads. |
 
-## Remaining work
-1. Download the NHANES 2007-2010 files and the public linked mortality files, then fix the paths.
-2. Rebuild the cohort (adults 40+, target n = 7,921) and check the counts against the paper.
-3. Rebuild the models from the paper's methods section, as two separate tasks (all-cause death and CVD death).
-4. Compare test AUROC with 0.862 (all-cause) and 0.836 (CVD death).
+## What we did for P5
+| Step | Script | Result |
+|---|---|---|
+| Download raw public data (44 NHANES files, 2 mortality files, 2 FPED files) | `download_data.sh` | ~450 MB |
+| Convert the mortality .dat files (step not shared by authors) | `convert_mortality.py` | 1,126 + 861 deaths among eligible adults |
+| Authors' 31 notebooks as one script (paths + pandas-3-safe edits only) | `original_logic.py` | `data/study2/0708-0910data.csv` (12,729 rows) |
+| Cohort: adults over 40 | inside `rebuild_models.py` | **n = 7,921, 1,911 deaths, 585 CVD deaths, mean age 60.79, 3,866 men, follow-up 9.75 y: all equal to the paper** |
+| Models rebuilt from the Methods text | `rebuild_models.py` | `results/model_results.csv` |
+
+Run order (Python 3.12, `environment/study2_requirements.txt`):
+```bash
+bash studies/study2_bmc_mortality/download_data.sh data/raw_nhanes_0710
+python studies/study2_bmc_mortality/convert_mortality.py data/raw_nhanes_0710 studies/study2_bmc_mortality/work/mortality
+python studies/study2_bmc_mortality/original_logic.py data/raw_nhanes_0710 studies/study2_bmc_mortality/work/mortality data/study2
+python studies/study2_bmc_mortality/rebuild_models.py data/study2/0708-0910data.csv data/raw_nhanes_0710 studies/study2_bmc_mortality/results   # ~35 min on 2 cores
+```
+
+## Main result (test AUROC, our main seed decided before running)
+| Outcome | Model | Paper | Ours | Diff |
+|---|---|---|---|---|
+| All-cause death | XGBoost (main) | 0.862 | 0.854 | 0.008 |
+| CVD death | XGBoost (main) | 0.836 | 0.808 | 0.028 |
+
+XGBoost over 6 split seeds: all-cause 0.851-0.862, CVD 0.808-0.850. Platt scaling did not improve the Brier score in our runs (paper says it did).
+**Status: Partially reproduced** (one main score inside 0.02, one outside; protocol could not be confirmed because the split, weights and grid were not reported).

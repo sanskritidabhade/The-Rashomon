@@ -1,0 +1,6 @@
+model,val_auroc,test_auroc,test_accuracy_at_0.5,test_ece_calibrated,test_brier_calibrated,brier_baseline,passes_calibration,eligible
+Logistic Regression,0.9119,0.9186,0.8478,0.0552,0.1133,0.2473,True,False
+Random Forest,0.9194,0.9411,0.887,0.0794,0.0954,0.2473,True,True
+XGBoost,0.9211,0.9458,0.8826,0.063,0.0874,0.2473,True,True
+LightGBM,0.914,0.9372,0.8652,0.0497,0.096,0.2473,True,True
+TabPFN,0.9334,0.9486,0.9,0.048,0.0888,0.2473,True,True

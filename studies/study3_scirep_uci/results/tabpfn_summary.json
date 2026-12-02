@@ -1,0 +1,12 @@
+{
+  "authors_exact_accuracy": 0.9029,
+  "other_seeds_accuracy_mean": 0.8986,
+  "other_seeds_accuracy_range": [
+    0.8964,
+    0.9029
+  ],
+  "leakage_free_accuracy_mean": 0.8859,
+  "leakage_free_auc_mean": 0.9419,
+  "test_rows_real": 186,
+  "test_rows_synthetic": 123
+}

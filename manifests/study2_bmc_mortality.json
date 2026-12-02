@@ -3,14 +3,26 @@
   "short_name": "Study 2 - NHANES 2007-2010 mortality (BMC Public Health 2025)",
   "citation": "Guo X, et al. The association of lifestyle with cardiovascular and all-cause mortality based on machine learning: a prospective study from the NHANES. BMC Public Health 25:319, 2025. doi:10.1186/s12889-025-21339-w",
   "lead": "Priyanshu Naik",
-  "status": "In progress - artifact check done",
+  "status": "Rebuilt from paper text - see reproduction tab",
   "demo_available": false,
   "outcome": "Two separate tasks: all-cause death and CVD death during follow-up (NHANES linked mortality files). Audited independently.",
-  "dataset": "NHANES 2007-2010, adults 40+, n=7,921, ~9.75 years median follow-up",
-  "code_source": "https://github.com/star445192445/Process-NHANES-raw-data",
+  "dataset": "NHANES 2007-2010, adults over 40, n=7,921 (rebuilt exactly), mean follow-up 9.75 years",
+  "code_source": "https://github.com/star445192445/Process-NHANES-raw-data (preprocessing only) + our studies/study2_bmc_mortality/",
   "code_commit_tested": "ca00a2242256c3544ba5da2eee4a158e1a76ff4d",
   "language": "Python (Jupyter) - preprocessing only, no modelling code",
-  "evaluation_protocol": "To be reconstructed from the paper text (no model code shared)",
-  "reported_main_scores": {"XGBoost test AUROC all-cause": 0.862, "XGBoost test AUROC CVD death": 0.836},
-  "tolerance": 0.02
+  "evaluation_protocol": "Rebuilt from the Methods section (no model code). Assumed: 70/30 stratified split, unweighted main run, small grids; checked with 6 split seeds, survey weights and mean/mode imputation.",
+  "reported_main_scores": {
+    "XGBoost test AUROC all-cause": 0.862,
+    "XGBoost test AUROC CVD death": 0.836
+  },
+  "tolerance": 0.02,
+  "mode": "summary",
+  "outputs": {
+    "All-cause death": "outputs/study2",
+    "CVD death": "outputs/study2/cvd"
+  },
+  "audit_files": [
+    "outputs/study2/reproduction_audit.csv"
+  ],
+  "log_name": "Study 2"
 }

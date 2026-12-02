@@ -1,0 +1,99 @@
+{
+  "study_id": "study2_bmc_mortality_cvd",
+  "outcome": "Death from heart or cerebrovascular disease during follow-up (UCOD_LEADING 1 or 5)",
+  "seed": 232,
+  "n_total": 7921,
+  "n_train": 4752,
+  "n_val": 1188,
+  "n_test": 1981,
+  "prevalence_train": 0.0739,
+  "features": [
+    "BMXBMI",
+    "non_HDL",
+    "LBXCRP",
+    "RIDAGEYR",
+    "INDFMPIR",
+    "diet_score",
+    "Sedentary_minutes",
+    "drinks",
+    "equal minutes",
+    "LBXGH",
+    "hypertension_level",
+    "RIAGENDR",
+    "RIDRETH1",
+    "DMDEDUC2",
+    "diabetes_level",
+    "MCQ300A",
+    "MCQ300C",
+    "physical_level",
+    "sleep_level",
+    "smoking_status",
+    "MCQ220",
+    "MCQ160C",
+    "MCQ160F"
+  ],
+  "selection_rule": "validation AUROC within 0.02 of the best",
+  "best_val_auroc": 0.8535,
+  "eligible_models": [
+    "Logistic Regression",
+    "Random Forest",
+    "XGBoost (depth 3)"
+  ],
+  "label_disagreement_rate": 0.2766,
+  "share_spread_ge_0.20": 0.0313,
+  "share_warned": 0.2933,
+  "median_calibrated_spread": 0.0207,
+  "max_calibrated_spread": 0.5919,
+  "disagreement_among_true_cvd_cases": 0.5959,
+  "pairwise_label_disagreement": {
+    "Logistic Regression vs Random Forest": 0.264,
+    "Logistic Regression vs XGBoost (depth 3)": 0.1181,
+    "Random Forest vs XGBoost (depth 3)": 0.1711
+  },
+  "calibration": {
+    "Logistic Regression": {
+      "ece": 0.0142,
+      "brier": 0.0629,
+      "brier_baseline": 0.0683
+    },
+    "Random Forest": {
+      "ece": 0.0072,
+      "brier": 0.0601,
+      "brier_baseline": 0.0683
+    },
+    "Random Forest (shallow)": {
+      "ece": 0.0095,
+      "brier": 0.0608,
+      "brier_baseline": 0.0683
+    },
+    "XGBoost (depth 3)": {
+      "ece": 0.0075,
+      "brier": 0.0608,
+      "brier_baseline": 0.0683
+    },
+    "XGBoost (depth 6)": {
+      "ece": 0.0095,
+      "brier": 0.063,
+      "brier_baseline": 0.0683
+    },
+    "LightGBM": {
+      "ece": 0.0067,
+      "brier": 0.0616,
+      "brier_baseline": 0.0683
+    },
+    "SVM (RBF)": {
+      "ece": 0.0156,
+      "brier": 0.0639,
+      "brier_baseline": 0.0683
+    }
+  },
+  "calibration_ok": {
+    "Logistic Regression": true,
+    "Random Forest": true,
+    "Random Forest (shallow)": true,
+    "XGBoost (depth 3)": true,
+    "XGBoost (depth 6)": true,
+    "LightGBM": true,
+    "SVM (RBF)": true
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "study_id": "study3_scirep_uci",
+  "outcome": "Heart disease present (1) or absent (0), UCI combined clinical data",
+  "seed": 232,
+  "n_total": 918,
+  "n_train": 550,
+  "n_val": 138,
+  "n_test": 230,
+  "prevalence_train": 0.5545,
+  "features": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope"
+  ],
+  "selection_rule": "validation AUROC within 0.02 of the best",
+  "best_val_auroc": 0.9334,
+  "eligible_models": [
+    "LightGBM",
+    "Random Forest",
+    "TabPFN",
+    "XGBoost"
+  ],
+  "label_disagreement_rate": 0.0609,
+  "share_spread_ge_0.20": 0.1652,
+  "share_warned": 0.1783,
+  "median_calibrated_spread": 0.0874,
+  "max_calibrated_spread": 0.3961,
+  "disagreement_among_true_cvd_cases": 0.0709,
+  "pairwise_label_disagreement": {
+    "LightGBM vs Random Forest": 0.0391,
+    "LightGBM vs TabPFN": 0.0435,
+    "LightGBM vs XGBoost": 0.0261,
+    "Random Forest vs TabPFN": 0.0304,
+    "Random Forest vs XGBoost": 0.0304,
+    "TabPFN vs XGBoost": 0.0435
+  },
+  "calibration": {
+    "Logistic Regression": {
+      "ece": 0.0552,
+      "brier": 0.1133,
+      "brier_baseline": 0.2473
+    },
+    "Random Forest": {
+      "ece": 0.0794,
+      "brier": 0.0954,
+      "brier_baseline": 0.2473
+    },
+    "XGBoost": {
+      "ece": 0.063,
+      "brier": 0.0874,
+      "brier_baseline": 0.2473
+    },
+    "LightGBM": {
+      "ece": 0.0497,
+      "brier": 0.096,
+      "brier_baseline": 0.2473
+    },
+    "TabPFN": {
+      "ece": 0.048,
+      "brier": 0.0888,
+      "brier_baseline": 0.2473
+    }
+  },
+  "calibration_ok": {
+    "Logistic Regression": true,
+    "Random Forest": true,
+    "XGBoost": true,
+    "LightGBM": true,
+    "TabPFN": true
+  }
+}

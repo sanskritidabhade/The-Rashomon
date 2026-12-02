@@ -1,0 +1,9 @@
+# Study 2 reproduction (Guo et al. 2025) - versions close to the paper's time (notebooks used Python 3.9.13 / 3.12.4)
+# Python 3.12
+pandas==2.2.2        # NOT pandas 3.x: chained inplace edits silently do nothing there (obstacle O12)
+numpy<2.1
+scikit-learn==1.5.2  # xgboost 2.1.1 breaks with scikit-learn 1.9 scoring
+xgboost==2.1.1
+xlrd                 # reads the USDA FPED .xls files
+openpyxl
+scipy

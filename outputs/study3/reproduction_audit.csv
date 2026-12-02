@@ -1,0 +1,4 @@
+run,model,metric,paper,reproduced,abs_diff,within_0.02,main_score
+"Authors' notebook steps, same split (seed 123)",TabPFN,Accuracy,0.9,0.9029,0.0029,True,True
+"Authors' notebook steps, same split (seed 123)",TabPFN,F1 (notebook output),0.9202,0.9202,0.0,True,False
+"Our check: split real data first, SMOTE on train only (mean of seeds)",TabPFN,Accuracy,0.9,0.8859,0.0141,True,False

@@ -1,15 +1,18 @@
-# P4 lab demo plan (about 8 minutes)
+# P6 final demo plan (8 minutes + 2-5 minutes Q&A)
 
-**Before the lab:** run `pip install -r requirements.txt`, then `python -m pytest -q` (all 17 should pass), then `streamlit run app/app.py` once at home so the models get built (about 1 minute, only the first time). Keep a terminal and the browser open side by side. Do NOT rerun RFE live; it takes about 32 minutes.
+**Before class:** `pip install -r requirements.txt`, then `python -m pytest -q` (26 should pass), then `streamlit run app/app.py` once so the Study 1 models get built (about 1 minute, only the first time). Keep a terminal and the browser open side by side. Do NOT rerun the long jobs live: Study 1 feature selection (32 min), Study 2 model rebuild (~35 min), TabPFN (3-5 min per fit).
 
-| Time | Who | What to show |
+| Time | Who | Slide / what to show |
 |---|---|---|
-| 0:00-1:00 | Sweety | Problem: similar-score models can disagree, and papers are not always reproducible. Show the Study 1 audit table: all 10 numbers within 0.02 |
-| 1:00-2:30 | Sweety | Open the terminal and run `python scripts/audit_study1.py` live. Explain the xgboost version finding (0.8333 vs 0.8187) and the recall mix-up (caret positive class = "0") |
-| 2:30-4:00 | Sanskriti | Run `python scripts/run_study1_comparison.py` live (about 20 s), then `python -m pytest -q` |
-| 4:00-6:00 | Sanskriti / Priyanshu | App, Case view: profile **R01**. 3 models say CVD and 1 says no CVD, so the warning shows. Then profile **H03**: all agree, so the consensus is shown. Then **What-if**: type 400 in Systolic_BP to show the error message, then 170 to show the live re-score |
-| 6:00-7:00 | Ricardo | Test-set tab: 35.8% of cases get different labels, 60% among real CVD cases, and only 1.7% differ by 0.20 or more after calibration. Explain why both numbers matter |
-| 7:00-8:00 | Priyanshu / Ricardo | Click Study 2 or 3 and show that it says "in progress" and is not mixed with Study 1. Go through the obstacle log rows O8-O10 and the next steps |
+| 0:00-0:45 | Sweety | Slides 1-2: title, problem (can it be reproduced? do equally good models agree?), objectives |
+| 0:45-1:30 | Priyanshu | Slide 3: the three papers and how they share code, the gap, our contribution |
+| 1:30-2:30 | Sanskriti | Slide 4: two-track workflow, decision rules, app reads saved results only |
+| 2:30-3:15 | Sweety | Demo: terminal `python scripts/audit_studies_2_3.py` then `python -m pytest -q` |
+| 3:15-4:15 | Sanskriti + Sweety | App, Study 1: profile **R01** (3 say CVD, 1 says no, warning), **H03** (all agree, consensus shown), What-if: type 400 in Systolic_BP (error), then 170 (re-score) |
+| 4:15-5:00 | Priyanshu | App, Study 2: All-cause tab (7 comparable models, 25.8% differ) vs CVD death tab (3 models, 27.7%, 58.9% of CVD deaths); Reproduction tab: 0.854 vs 0.862 and 0.808 vs 0.836; obstacle O12 (pandas 3) and O16 (seed range) |
+| 5:00-6:00 | Ricardo | App, Study 3: TabPFN 0.9029 = notebook; obstacle O19: 123 of 309 test rows synthetic, real-only 0.866, leakage-free 0.886 |
+| 6:00-7:15 | Priyanshu / Ricardo | Slides 6-7: reproduction table and disagreement numbers |
+| 7:15-8:00 | Ricardo, Sweety | Slides 8-9: limitations, health informatics, lessons, team contributions, repo link |
 
-**Clearly working:** the Study 1 rerun, audit table, comparable-model selection, warnings, consensus rule, what-if scoring, input checks and tests.
-**Planned / not working yet:** Studies 2 and 3 runs, the common-cutoff warning, cross-review of Study 1.
+**Clearly working:** all three reproductions (saved results), audit tables, comparable-model selection, warnings, consensus rule, what-if (Study 1), input checks, 26 tests.
+**Not done / limits:** what-if for Studies 2 and 3, user testing, fairness view, Study 2 settings the paper did not report.

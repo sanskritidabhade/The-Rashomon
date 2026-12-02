@@ -1,0 +1,114 @@
+{
+  "study_id": "study2_bmc_mortality_all_cause",
+  "outcome": "Death from any cause during follow-up (NHANES linked mortality to 2019)",
+  "seed": 232,
+  "n_total": 7921,
+  "n_train": 4752,
+  "n_val": 1188,
+  "n_test": 1981,
+  "prevalence_train": 0.2412,
+  "features": [
+    "BMXBMI",
+    "non_HDL",
+    "LBXCRP",
+    "RIDAGEYR",
+    "INDFMPIR",
+    "diet_score",
+    "Sedentary_minutes",
+    "drinks",
+    "equal minutes",
+    "LBXGH",
+    "hypertension_level",
+    "RIAGENDR",
+    "RIDRETH1",
+    "DMDEDUC2",
+    "diabetes_level",
+    "MCQ300A",
+    "MCQ300C",
+    "physical_level",
+    "sleep_level",
+    "smoking_status",
+    "MCQ220",
+    "MCQ160C",
+    "MCQ160F"
+  ],
+  "selection_rule": "validation AUROC within 0.02 of the best",
+  "best_val_auroc": 0.8595,
+  "eligible_models": [
+    "LightGBM",
+    "Logistic Regression",
+    "Random Forest",
+    "Random Forest (shallow)",
+    "SVM (RBF)",
+    "XGBoost (depth 3)"
+  ],
+  "label_disagreement_rate": 0.2443,
+  "share_spread_ge_0.20": 0.2357,
+  "share_warned": 0.3387,
+  "median_calibrated_spread": 0.1115,
+  "max_calibrated_spread": 0.5773,
+  "disagreement_among_true_cvd_cases": 0.3389,
+  "pairwise_label_disagreement": {
+    "LightGBM vs Logistic Regression": 0.1171,
+    "LightGBM vs Random Forest": 0.0717,
+    "LightGBM vs Random Forest (shallow)": 0.0954,
+    "LightGBM vs SVM (RBF)": 0.1247,
+    "LightGBM vs XGBoost (depth 3)": 0.0676,
+    "Logistic Regression vs Random Forest": 0.1262,
+    "Logistic Regression vs Random Forest (shallow)": 0.0924,
+    "Logistic Regression vs SVM (RBF)": 0.1863,
+    "Logistic Regression vs XGBoost (depth 3)": 0.0878,
+    "Random Forest vs Random Forest (shallow)": 0.0742,
+    "Random Forest vs SVM (RBF)": 0.0873,
+    "Random Forest vs XGBoost (depth 3)": 0.0929,
+    "Random Forest (shallow) vs SVM (RBF)": 0.1464,
+    "Random Forest (shallow) vs XGBoost (depth 3)": 0.0914,
+    "SVM (RBF) vs XGBoost (depth 3)": 0.157
+  },
+  "calibration": {
+    "Logistic Regression": {
+      "ece": 0.0262,
+      "brier": 0.13,
+      "brier_baseline": 0.1831
+    },
+    "Random Forest": {
+      "ece": 0.0256,
+      "brier": 0.1292,
+      "brier_baseline": 0.1831
+    },
+    "Random Forest (shallow)": {
+      "ece": 0.0219,
+      "brier": 0.1319,
+      "brier_baseline": 0.1831
+    },
+    "XGBoost (depth 3)": {
+      "ece": 0.0184,
+      "brier": 0.127,
+      "brier_baseline": 0.1831
+    },
+    "XGBoost (depth 6)": {
+      "ece": 0.0277,
+      "brier": 0.1315,
+      "brier_baseline": 0.1831
+    },
+    "LightGBM": {
+      "ece": 0.0185,
+      "brier": 0.1296,
+      "brier_baseline": 0.1831
+    },
+    "SVM (RBF)": {
+      "ece": 0.0207,
+      "brier": 0.1334,
+      "brier_baseline": 0.1831
+    }
+  },
+  "calibration_ok": {
+    "Logistic Regression": true,
+    "Random Forest": true,
+    "Random Forest (shallow)": true,
+    "XGBoost (depth 3)": true,
+    "XGBoost (depth 6)": true,
+    "LightGBM": true,
+    "SVM (RBF)": true
+  }
+}

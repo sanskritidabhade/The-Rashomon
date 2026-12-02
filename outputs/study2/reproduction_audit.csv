@@ -1,0 +1,11 @@
+outcome,model,metric,paper,reproduced,abs_diff,within_0.02,main_score
+all_cause,Logistic Regression,Test AUROC,0.852,0.8473,0.0047,True,False
+all_cause,Ridge Regression,Test AUROC,0.852,0.8456,0.0064,True,False
+all_cause,SVM,Test AUROC,0.849,0.8451,0.0039,True,False
+all_cause,Random Forest,Test AUROC,0.842,0.8463,0.0043,True,False
+all_cause,XGBoost,Test AUROC,0.862,0.8537,0.0083,True,True
+cvd,Logistic Regression,Test AUROC,0.829,0.8071,0.0219,False,False
+cvd,Ridge Regression,Test AUROC,0.829,0.8055,0.0235,False,False
+cvd,SVM,Test AUROC,0.737,0.7082,0.0288,False,False
+cvd,Random Forest,Test AUROC,0.825,0.8196,0.0054,True,False
+cvd,XGBoost,Test AUROC,0.836,0.8079,0.0281,False,True

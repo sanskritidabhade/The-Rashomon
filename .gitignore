@@ -8,3 +8,6 @@ studies/study1_plos_nhanes/work/
 # they are rebuilt automatically on first start (python scripts/run_study1_comparison.py)
 models/study1/*.joblib
 models/study1/versions.json
+# Study 2 raw NHANES downloads (~450 MB, public; run studies/study2_bmc_mortality/download_data.sh)
+data/raw_nhanes_0710/
+studies/study2_bmc_mortality/work/

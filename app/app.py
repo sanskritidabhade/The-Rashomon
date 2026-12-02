@@ -1,4 +1,4 @@
-"""The Rashomon - research demo (P4 prototype).
+"""The Rashomon - research demo (P5 final).
 
 Run from the repo root:   streamlit run app/app.py
 The app never retrains a model. It reads saved outputs and saved models.
@@ -69,6 +69,44 @@ st.sidebar.markdown("---")
 st.sidebar.markdown("**Outcome predicted:**  \n" + man["outcome"])
 st.sidebar.markdown(f"**Data:** {man['dataset']}")
 
+if man.get("mode") == "summary":
+    # Studies 2 and 3 (P5): no what-if models, only saved test-set results and reproduction evidence
+    st.header(man["short_name"])
+    row = status[status["study_id"] == study_key]
+    tab_test2, tab_repro2 = st.tabs(["Test-set disagreement", "Reproduction evidence"])
+    for label, rel in man["outputs"].items():
+        summ = load_json(ROOT / rel / "disagreement_summary.json")
+        perf2 = load_csv(ROOT / rel / "model_performance.csv")
+        with tab_test2:
+            st.subheader(f"{label}: do the comparable models agree on held-out cases?")
+            st.caption(summ["outcome"])
+            c = st.columns(4)
+            c[0].metric("Held-out test cases", summ["n_test"])
+            c[1].metric("Comparable models", len(summ["eligible_models"]))
+            c[2].metric("Cases with different labels", f"{summ['label_disagreement_rate']:.1%}")
+            c[3].metric("Cases with prob. spread >= 0.20", f"{summ['share_spread_ge_0.20']:.1%}")
+            st.markdown(f"Among test cases where the outcome **really happened**, the comparable models "
+                        f"split on **{summ['disagreement_among_true_cvd_cases']:.1%}**.")
+            if len(summ["eligible_models"]) < 2:
+                st.info("Only one model is within 0.02 of the best, so there is no comparable set here.")
+            st.dataframe(perf2, hide_index=True, width="stretch")
+            if summ["pairwise_label_disagreement"]:
+                st.dataframe(pd.Series(summ["pairwise_label_disagreement"], name="share of test cases"),
+                             width="stretch")
+            st.markdown("---")
+    with tab_repro2:
+        st.subheader("Did the published results reproduce?")
+        if len(row):
+            r = row.iloc[0]
+            st.markdown(f"**Status: {r['status']}** - {r['notes']}")
+        for rel in man.get("audit_files", []):
+            st.markdown(f"`{rel}`")
+            st.dataframe(load_csv(ROOT / rel), hide_index=True, width="stretch")
+        obs = load_csv(OUT / "obstacle_log.csv")
+        st.markdown("**Obstacle log for this study:**")
+        st.dataframe(obs[obs["study"] == man["log_name"]], hide_index=True, width="stretch")
+    st.stop()
+
 if not man.get("demo_available"):
     st.header(man["short_name"])
     st.info(f"**Status: {man['status']}.** Comparable models for this study are not built yet, "
@@ -103,7 +141,7 @@ def show_decision(table: pd.DataFrame, decision: dict):
     st.dataframe(show[["model", "raw_score", "label at 0.50", "calibrated_prob"]]
                  .rename(columns={"raw_score": "raw score (balanced training)",
                                   "calibrated_prob": "calibrated probability"}),
-                 hide_index=True, use_container_width=True)
+                 hide_index=True, width="stretch")
     st.bar_chart(show.set_index("model")[["calibrated_prob"]], horizontal=True,
                  x_label="calibrated probability", y_label="")
     if decision["warning"]:
@@ -179,18 +217,18 @@ with tab_test:
     st.markdown(f"Among test cases that **really had CVD**, the models split on "
                 f"**{summary['disagreement_among_true_cvd_cases']:.1%}**.")
     st.markdown("**All candidate models** (selection uses validation AUROC only):")
-    st.dataframe(perf, hide_index=True, use_container_width=True)
+    st.dataframe(perf, hide_index=True, width="stretch")
     st.markdown("**Pairwise label disagreement between comparable models:**")
     st.dataframe(pd.Series(summary["pairwise_label_disagreement"], name="share of test cases"),
-                 use_container_width=True)
+                 width="stretch")
 
 with tab_repro:
     st.subheader("Did the published results reproduce?")
     row = status[status["study_id"] == study_key].iloc[0]
     st.markdown(f"**Status: {row['status']}** - {row['notes']}")
     if audit_path.exists():
-        st.dataframe(load_csv(audit_path), hide_index=True, use_container_width=True)
+        st.dataframe(load_csv(audit_path), hide_index=True, width="stretch")
     obs = OUT / "obstacle_log.csv"
     if obs.exists():
         st.markdown("**Obstacle log (all studies):**")
-        st.dataframe(load_csv(obs), hide_index=True, use_container_width=True)
+        st.dataframe(load_csv(obs), hide_index=True, width="stretch")

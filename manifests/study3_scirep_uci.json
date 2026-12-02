@@ -3,13 +3,23 @@
   "short_name": "Study 3 - UCI-derived CVD diagnosis (Scientific Reports 2026)",
   "citation": "Hasan KS, Dhrubo IS. Advancing cardiovascular disease diagnosis with an interpretable and responsible AI framework. Scientific Reports 16:15452, 2026. doi:10.1038/s41598-026-35451-3",
   "lead": "Ricardo Andrade",
-  "status": "In progress - artifact check done",
+  "status": "Rerun from authors' Colab chain - see reproduction tab",
   "demo_available": false,
   "outcome": "Clinical heart-disease diagnosis (present / absent) on UCI-derived data.",
-  "dataset": "UCI Heart Disease (authors' combined copies on Google Drive)",
-  "code_source": "https://github.com/SakibHasanSimanto/CVD-AI-Research (README only) -> Google Colab notebook",
+  "dataset": "UCI Heart Disease, 918 real patients (Cleveland, Hungary, Switzerland, VA); authors' SMOTE+CTGAN file has 1,542 rows",
+  "code_source": "https://github.com/SakibHasanSimanto/CVD-AI-Research (README only) -> chain of 6 Google Colab notebooks; TabPFN in notebook 5 (Drive id 11bDv8obml4qHmCoT4-E0sGvnzQy3r8VV). Dated copies in studies/study3_scirep_uci/authors_colab_2026-12-01/",
   "language": "Python (Google Colab)",
-  "evaluation_protocol": "Paper's neural-model comparison stream (Table 5)",
-  "reported_main_scores": {"TabPFN accuracy (Table 5)": 0.90},
-  "tolerance": 0.02
+  "evaluation_protocol": "Authors' steps: SMOTE+CTGAN file, 80/20 stratified split seed 123, TabPFNClassifier(device='cpu'). Extra: other seeds, leakage-free split.",
+  "reported_main_scores": {
+    "TabPFN accuracy (Table 5)": 0.9
+  },
+  "tolerance": 0.02,
+  "mode": "summary",
+  "outputs": {
+    "Heart disease diagnosis (real patients only)": "outputs/study3"
+  },
+  "audit_files": [
+    "outputs/study3/reproduction_audit.csv"
+  ],
+  "log_name": "Study 3"
 }

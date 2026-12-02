@@ -1,0 +1,11 @@
+# Study 3 reproduction (Hasan & Dhrubo 2026) - matches the authors' Colab output
+# Python 3.11
+# CPU wheel: pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+torch==2.6.0
+tabpfn==2.0.8        # downloads 29 MB weights from huggingface.co on first use
+scikit-learn==1.6.1
+pandas==2.2.2
+numpy==1.26.4
+imbalanced-learn
+xgboost
+lightgbm
